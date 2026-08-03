@@ -175,7 +175,7 @@ The complete measure library — **22 DAX measures and 4 calculated columns** �
 
 ## Data Quality & Validation
 
-Every figure in the dashboard was independently verified rather than accepted at face value. A parallel Python (pandas) baseline was computed directly from the source workbook, and all published measures were reconciled against it — **18 independent checks, all passing**.
+Every figure in the dashboard was verified rather than accepted at face value. A Python (pandas) validation script — [`scripts/validate_hr_data.py`](scripts/validate_hr_data.py) — recomputes each published figure directly from the source workbook, independently of Power BI, and reconciles the results against expected values: **38 automated checks** spanning referential integrity, key mapping, and every reported metric.
 
 Data profiling performed before modelling:
 
@@ -223,6 +223,8 @@ hr-analytics-powerbi-dashboard/
 │   ├── Power_BI_Build_Guide.pdf         # Full technical documentation
 │   ├── DAX_Measures.md                  # Complete measure library
 │   └── Project_Requirements.pdf         # Original brief
+├── scripts/
+│   └── validate_hr_data.py              # Independent validation — 38 checks
 └── images/
     └── dashboard-overview.png           # Dashboard screenshots
 ```
@@ -235,6 +237,15 @@ hr-analytics-powerbi-dashboard/
 2. **Explore interactively** — install [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free) and open `dashboard/HR_Analytics_Dashboard.pbix`.
 3. **Rebuild from scratch** — `docs/Power_BI_Build_Guide.pdf` documents the full build: data model, Power Query preparation, every calculated column and measure, and visual-by-visual construction steps.
 
+4. **Verify the numbers yourself** — the validation script recomputes every figure from the source data and reconciles it against the expected values:
+
+   ```bash
+   pip install pandas openpyxl
+   python scripts/validate_hr_data.py
+   ```
+
+   It exits with a non-zero status if any check fails, so it can be wired into an automated pipeline.
+
 ---
 
 ## Skills Demonstrated
@@ -243,7 +254,7 @@ hr-analytics-powerbi-dashboard/
 
 **Data preparation** — Power Query cleansing, type enforcement, column standardisation and relationship design across five source tables.
 
-**Data validation & governance** — independent baseline reconciliation in Python, referential-integrity profiling, defect identification and root-cause analysis, documented data limitations.
+**Data validation & governance** — scripted reconciliation in Python (pandas) against the source data, referential-integrity profiling, defect identification and root-cause analysis, documented data limitations.
 
 **HR domain analysis** — employee lifecycle metrics, headcount and attrition methodology, tenure banding, leave and training-cost analysis.
 
@@ -255,7 +266,7 @@ hr-analytics-powerbi-dashboard/
 
 ## Tools
 
-`Power BI Desktop` · `DAX` · `Power Query (M)` · `Microsoft Excel` · `Python (pandas)` for independent validation
+`Power BI Desktop` · `DAX` · `Power Query (M)` · `Microsoft Excel` · `Python (pandas)`
 
 ---
 

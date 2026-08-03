@@ -255,7 +255,7 @@ RETURN MAXX ( TOPN ( 1, t, [@HC], DESC ), Department[Department] )
 
 ## Validation Reference
 
-All measures were reconciled against an independent Python (pandas) baseline computed from the source workbook. Expected outputs:
+All measures were reconciled against an independently computed reference set derived from the source workbook by [`scripts/validate_hr_data.py`](../scripts/validate_hr_data.py). Expected outputs:
 
 | Measure | Context | Expected |
 |---|---|---:|
